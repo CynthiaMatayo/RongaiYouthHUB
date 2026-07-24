@@ -2,9 +2,24 @@
 
 import * as React from "react";
 import { Talent, TalentCategory } from "@/types";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Search, MapPin, ExternalLink, Play, Eye, Flame, Compass, MessageSquare } from "lucide-react";
+import {
+  Search,
+  MapPin,
+  ExternalLink,
+  Play,
+  Eye,
+  Flame,
+  Compass,
+  MessageSquare,
+} from "lucide-react";
 import Image from "next/image";
 
 const MOCK_TALENTS: Talent[] = [
@@ -14,11 +29,14 @@ const MOCK_TALENTS: Talent[] = [
     name: "DJ Kalonje Jnr",
     category: "music",
     title: "Afrobeat & Reggae DJ / Producer",
-    description: "Creating electrifying mixes and production tracks. Specializing in blending local gengetone vibes with modern Afrobeat rhythms.",
-    avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
+    description:
+      "Creating electrifying mixes and production tracks. Specializing in blending local gengetone vibes with modern Afrobeat rhythms.",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
     location: "Rongai Town",
     portfolioUrl: "https://soundcloud.com",
-    mediaUrl: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&auto=format&fit=crop&q=60",
+    mediaUrl:
+      "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&auto=format&fit=crop&q=60",
     mediaType: "image",
   },
   {
@@ -26,11 +44,14 @@ const MOCK_TALENTS: Talent[] = [
     name: "Mercy Wambui",
     category: "music",
     title: "Acoustic Soloist & Songwriter",
-    description: "Soulful vocals and acoustic guitar performance. Performing Swahili folk-fusion and writing original inspirational music.",
-    avatarUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face",
+    description:
+      "Soulful vocals and acoustic guitar performance. Performing Swahili folk-fusion and writing original inspirational music.",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face",
     location: "Kampi ya Moto",
     portfolioUrl: "https://youtube.com",
-    mediaUrl: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&auto=format&fit=crop&q=60",
+    mediaUrl:
+      "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&auto=format&fit=crop&q=60",
     mediaType: "image",
   },
   // Football
@@ -39,10 +60,13 @@ const MOCK_TALENTS: Talent[] = [
     name: "Victor Wanyama Okeyo",
     category: "football",
     title: "Midfielder - Rongai AllStars FC",
-    description: "Highly energetic box-to-box midfielder. Leading playmaker with excellent vision, dribbling skills, and team leadership.",
-    avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face",
+    description:
+      "Highly energetic box-to-box midfielder. Leading playmaker with excellent vision, dribbling skills, and team leadership.",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face",
     location: "Visoi Ward",
-    mediaUrl: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=600&auto=format&fit=crop&q=60",
+    mediaUrl:
+      "https://images.unsplash.com/photo-1624280157150-4d1ed8632989?w=600&auto=format&fit=crop&q=60",
     mediaType: "image",
   },
   {
@@ -50,10 +74,13 @@ const MOCK_TALENTS: Talent[] = [
     name: "Dennis Kemboi",
     category: "football",
     title: "Goalkeeper - Solai United",
-    description: "Agile shot-stopper. Specialized in penalty saves and quick counter-attack distributions. Looking for professional league trials.",
-    avatarUrl: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&h=150&fit=crop&crop=face",
+    description:
+      "Agile shot-stopper. Specialized in penalty saves and quick counter-attack distributions. Looking for professional league trials.",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&h=150&fit=crop&crop=face",
     location: "Solai",
-    mediaUrl: "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=600&auto=format&fit=crop&q=60",
+    mediaUrl:
+      "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=600&auto=format&fit=crop&q=60",
     mediaType: "image",
   },
   // Businesses
@@ -62,11 +89,14 @@ const MOCK_TALENTS: Talent[] = [
     name: "Brian Bett",
     category: "businesses",
     title: "SmartFarm Agribusiness Solutions",
-    description: "Supplying organic farm inputs, solar-powered greenhouse kits, and providing consultancy on modern drip irrigation setups.",
-    avatarUrl: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
+    description:
+      "Supplying organic farm inputs, solar-powered greenhouse kits, and providing consultancy on modern drip irrigation setups.",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
     location: "Mosop Ward",
     portfolioUrl: "https://smartfarm.example.com",
-    mediaUrl: "https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?w=600&auto=format&fit=crop&q=60",
+    mediaUrl:
+      "https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?w=600&auto=format&fit=crop&q=60",
     mediaType: "image",
   },
   {
@@ -74,10 +104,13 @@ const MOCK_TALENTS: Talent[] = [
     name: "Faith Chepkemoi",
     category: "businesses",
     title: "Chep Fashion Design",
-    description: "Designing bespoke African print wear, wedding gowns, and official corporate wear using high-quality local fabrics.",
-    avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face",
+    description:
+      "Designing bespoke African print wear, wedding gowns, and official corporate wear using high-quality local fabrics.",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face",
     location: "Rongai Town",
-    mediaUrl: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&auto=format&fit=crop&q=60",
+    mediaUrl:
+      "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&auto=format&fit=crop&q=60",
     mediaType: "image",
   },
   // Art
@@ -86,10 +119,13 @@ const MOCK_TALENTS: Talent[] = [
     name: "Emmanuel Kiprop",
     category: "art",
     title: "Wood Carver & Fine Artist",
-    description: "Specialized in realistic charcoal portraits and traditional wood carvings. Bringing local wildlife and culture to life.",
-    avatarUrl: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&h=150&fit=crop&crop=face",
+    description:
+      "Specialized in realistic charcoal portraits and traditional wood carvings. Bringing local wildlife and culture to life.",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&h=150&fit=crop&crop=face",
     location: "Menengai West",
-    mediaUrl: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&auto=format&fit=crop&q=60",
+    mediaUrl:
+      "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&auto=format&fit=crop&q=60",
     mediaType: "image",
   },
   // Photography
@@ -98,21 +134,33 @@ const MOCK_TALENTS: Talent[] = [
     name: "Grace Mwangi",
     category: "photography",
     title: "Wildlife & Landscape Photographer",
-    description: "Capturing the beauty of Solai, Crater Menengai, and Rongai's everyday life. Open for event bookings and stock licenses.",
-    avatarUrl: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
+    description:
+      "Capturing the beauty of Solai, Crater Menengai, and Rongai's everyday life. Open for event bookings and stock licenses.",
+    avatarUrl:
+      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
     location: "Solai",
     portfolioUrl: "https://instagram.com",
-    mediaUrl: "https://images.unsplash.com/photo-1452780212940-6f5c0d14d84a?w=600&auto=format&fit=crop&q=60",
+    mediaUrl:
+      "https://images.unsplash.com/photo-1566296524462-e0a341bf65e6?w=600&auto=format&fit=crop&q=60",
     mediaType: "image",
   },
 ];
 
 export function TalentGrid() {
   const [searchTerm, setSearchTerm] = React.useState("");
-  const [selectedCategory, setSelectedCategory] = React.useState<TalentCategory | "all">("all");
+  const [selectedCategory, setSelectedCategory] = React.useState<
+    TalentCategory | "all"
+  >("all");
   const [activeMedia, setActiveMedia] = React.useState<string | null>(null);
 
-  const categories: (TalentCategory | "all")[] = ["all", "music", "football", "businesses", "art", "photography"];
+  const categories: (TalentCategory | "all")[] = [
+    "all",
+    "music",
+    "football",
+    "businesses",
+    "art",
+    "photography",
+  ];
 
   const filteredTalents = React.useMemo(() => {
     return MOCK_TALENTS.filter((tal) => {
@@ -122,7 +170,8 @@ export function TalentGrid() {
         tal.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
         tal.location.toLowerCase().includes(searchTerm.toLowerCase());
 
-      const matchesCategory = selectedCategory === "all" || tal.category === selectedCategory;
+      const matchesCategory =
+        selectedCategory === "all" || tal.category === selectedCategory;
 
       return matchesSearch && matchesCategory;
     });
@@ -167,7 +216,10 @@ export function TalentGrid() {
       {filteredTalents.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredTalents.map((talent) => (
-            <Card key={talent.id} className="overflow-hidden border-zinc-200/80 dark:border-zinc-800/80 flex flex-col group hover:-translate-y-1 duration-300">
+            <Card
+              key={talent.id}
+              className="overflow-hidden border-zinc-200/80 dark:border-zinc-800/80 flex flex-col group hover:-translate-y-1 duration-300"
+            >
               {talent.mediaUrl && (
                 <div className="relative aspect-video w-full bg-zinc-100 dark:bg-zinc-900 overflow-hidden">
                   <Image
@@ -178,7 +230,7 @@ export function TalentGrid() {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-80" />
-                  
+
                   {talent.category === "music" && (
                     <button className="absolute inset-0 m-auto w-12 h-12 rounded-full bg-emerald-600/90 text-white flex items-center justify-center backdrop-blur-sm cursor-pointer shadow-lg active:scale-95 hover:bg-emerald-500 transition-all">
                       <Play className="w-5 h-5 fill-current ml-0.5" />
@@ -252,7 +304,9 @@ export function TalentGrid() {
       ) : (
         <div className="text-center py-16 bg-white/40 dark:bg-zinc-950/40 rounded-2xl border border-zinc-100 dark:border-zinc-850 backdrop-blur-md">
           <Flame className="w-12 h-12 text-zinc-350 dark:text-zinc-600 mx-auto mb-4" />
-          <h3 className="text-lg font-bold text-zinc-800 dark:text-zinc-200">No talents found</h3>
+          <h3 className="text-lg font-bold text-zinc-800 dark:text-zinc-200">
+            No talents found
+          </h3>
           <p className="text-sm text-zinc-500 dark:text-zinc-450 max-w-sm mx-auto mt-1">
             Try adjusting your search filters or check out another category.
           </p>
